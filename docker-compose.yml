@@ -1,0 +1,19 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: bankwise-postgres
+    environment:
+      POSTGRES_DB: bankingdb
+      POSTGRES_USER: banking_user
+      POSTGRES_PASSWORD: banking_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - bankwise-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U banking_user -d bankingdb"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+volumes:
+  bankwise-data:
